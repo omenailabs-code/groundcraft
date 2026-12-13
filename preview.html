@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GroundCraft Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0a192f',
+                        amber: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-navy">
+    <!-- Navigation -->
+    <nav class="bg-navy p-4 text-white flex justify-between items-center border-b border-amber/20">
+        <div class="text-2xl font-bold text-amber">GroundCraft</div>
+        <div class="flex gap-6">
+            <a href="#" class="hover:text-amber">Home</a>
+            <a href="#" class="hover:text-amber">Register</a>
+            <a href="#" class="hover:text-amber">Login</a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto py-12 px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <!-- Registration Section -->
+            <div class="p-8 border border-gray-200 rounded-lg shadow-sm">
+                <h2 class="text-2xl font-bold mb-4 text-navy">Register</h2>
+                <form class="flex flex-col gap-4">
+                    <input type="text" placeholder="Full Name" class="p-2 border border-gray-300 rounded" />
+                    <input type="email" placeholder="Email" class="p-2 border border-gray-300 rounded" />
+                    <input type="password" placeholder="Password" class="p-2 border border-gray-300 rounded" />
+                    <button type="button" class="bg-amber text-white p-2 rounded font-bold hover:bg-amber-600">Create Account</button>
+                </form>
+            </div>
+
+            <!-- Login Section -->
+            <div class="p-8 border border-gray-200 rounded-lg shadow-sm">
+                <h2 class="text-2xl font-bold mb-4 text-navy">Login</h2>
+                <form class="flex flex-col gap-4">
+                    <input type="email" placeholder="Email" class="p-2 border border-gray-300 rounded" />
+                    <input type="password" placeholder="Password" class="p-2 border border-gray-300 rounded" />
+                    <button type="button" class="bg-navy text-white p-2 rounded font-bold hover:bg-blue-900">Sign In</button>
+                </form>
+                <p class="mt-4 text-sm text-gray-500">New here? <a href="#" class="text-amber underline">Register</a></p>
+            </div>
+        </div>
+
+        <div class="mt-12 text-center">
+            <h3 class="text-xl font-bold">Project Progress</h3>
+            <div class="w-full bg-gray-200 rounded-full h-4 mt-4">
+                <div class="bg-amber h-4 rounded-full" style="width: 25%"></div>
+            </div>
+            <p class="mt-2 text-sm">Phase 3 (Accounts & Authentication) - Registration/Login Complete</p>
+        </div>
+    </main>
+</body>
+</html>

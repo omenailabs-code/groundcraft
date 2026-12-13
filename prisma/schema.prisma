@@ -1,0 +1,178 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  HOMEOWNER
+  LANDSCAPER
+  HORTICULTURIST
+  CONTRACTOR
+  SUPPLIER
+  ADMIN
+}
+
+model User {
+  id            String         @id @default(cuid())
+  name          String?
+  email         String         @unique
+  password      String?
+  image         String?
+  role          Role
+  profileData   Json?
+  createdAt     DateTime       @default(now())
+  posts         Post[]
+  comments      Comment[]
+  business      Business?      @relation("BusinessUser")
+  ownedByBusiness Business?    @relation("BusinessOwner")
+  showcases     ProjectShowcase[]
+  subscriptions Subscription[]
+  articles      Article[]
+  quoteRequests QuoteRequest[]
+  accounts      Account[]
+  sessions      Session[]
+}
+
+model Business {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  user         User     @relation("BusinessUser", fields: [userId], references: [id])
+  name         String
+  logoUrl      String?
+  description  String?
+  serviceAreas String?
+  portfolio   Json?
+  quoteRequests QuoteRequest[]
+  ownerId      String   @unique
+  owner        User     @relation("BusinessOwner", fields: [ownerId], references: [id])
+  createdAt    DateTime @default(now())
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id])
+  category  String?
+  content   String?
+  mediaUrls String?   // JSON string or array
+  likes     Int       @default(0)
+  comments  Comment[]
+}
+
+model Comment {
+  id         String @id @default(cuid())
+  postId     String
+  post       Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User   @relation(fields: [userId], references: [id])
+  content    String
+  createdAt  DateTime @default(now())
+}
+
+model ProjectShowcase {
+  id           String   @id @default(cuid())
+  ownerId      String
+  owner        User      @relation(fields: [ownerId], references: [id])
+  title        String
+  beforePhotos Json?
+  afterPhotos  Json?
+  description  String?
+  completionDate DateTime?
+}
+
+model QuoteRequest {
+  id           String   @id @default(cuid())
+  homeownerId  String
+  homeowner    User      @relation(fields: [homeownerId], references: [id])
+  businessId   String
+  business     Business  @relation(fields: [businessId], references: [id])
+  status       String?
+  description  String?
+  images       Json?
+  timeframe    String?
+}
+
+model Article {
+  id            String   @id @default(cuid())
+  authorId      String
+  author        User      @relation(fields: [authorId], references: [id])
+  title         String
+  content       String?
+  featuredImage String?
+  tags          String?
+  publicationDate DateTime @default(now())
+}
+
+model Subscription {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id])
+  planType   String
+  status     String
+  renewalDate DateTime
+}
+
+model AdCampaign {
+  id          String   @id @default(cuid())
+  advertiserId String
+  type        String
+  content     String?
+  startDate   DateTime
+  endDate     DateTime
+  impressions Int       @default(0)
+}
+
+model AffiliateProduct {
+  id           String   @id @default(cuid())
+  productName  String
+  price        Float
+  affiliateLink String
+  disclosure   String?
+}
+
+model DigitalProduct {
+  id           String   @id @default(cuid())
+  title        String
+  fileUrl      String
+  price        Float
+  downloadCount Int      @default(0)
+}
+model Account {
+  id                 String  @id @default(cuid())
+  user               User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId             String
+  type               String
+  provider           String
+  providerAccountId  String
+  refresh_token     String?
+  access_token       String?
+  expires_at        Int?
+  token_type        String?
+  scope              String?
+  id_token           String?
+  session_state      String?
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  data         Json
+  sessionToken String   @unique
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId       String
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
