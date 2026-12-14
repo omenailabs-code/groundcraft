@@ -1,5 +1,6 @@
 generator client {
-  provider = "prisma-client-js"
+  provider   = "prisma-client-js"
+  engineType = "client"
 }
 
 datasource db {
@@ -60,6 +61,7 @@ model Post {
   content   String?
   mediaUrls String?   // JSON string or array
   likes     Int       @default(0)
+  createdAt DateTime  @default(now())
   comments  Comment[]
 }
 
@@ -94,6 +96,7 @@ model QuoteRequest {
   description  String?
   images       Json?
   timeframe    String?
+  createdAt    DateTime @default(now())
 }
 
 model Article {

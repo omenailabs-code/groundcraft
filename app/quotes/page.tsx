@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { auth } from "@/lib/auth"
 import Image from "next/image"
 
 export default function QuotesPage() {

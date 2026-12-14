@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import Image from "next/image"
-import { auth } from "@/lib/auth"
+import { useSession } from "next-auth/react"
 
 export default function ProfilePage() {
   const [profile, setProfile] = useState<any>(null)
@@ -20,11 +20,12 @@ export default function ProfilePage() {
   const [userPosts, setUserPosts] = useState<any[]>([])
   const [postLoading, setPostLoading] = useState(true)
   const router = useRouter()
+  const { data: session, status } = useSession()
 
   useEffect(() => {
     async function loadProfile() {
-      const session = await auth()
-      if (!session) {
+      if (status === 'loading') return
+      if (!session?.user) {
         router.push('/login')
         return
       }
@@ -44,18 +45,17 @@ export default function ProfilePage() {
       setLoading(false)
     }
     loadProfile()
-  }, [])
+  }, [status, session?.user?.id])
 
   useEffect(() => {
     async function loadPosts() {
-      const session = await auth()
       if (!session?.user?.id) return
       setPostLoading(true)
       try {
         const res = await fetch(`/api/posts?category=all&limit=100`)
         if (res.ok) {
           const allPosts = await res.json()
-          setUserPosts(allPosts.filter((p) => p.userId === session.user.id))
+          setUserPosts(allPosts.filter((p: any) => p.userId === session.user.id))
         }
       } catch {
         // silently fail
@@ -63,7 +63,7 @@ export default function ProfilePage() {
       setPostLoading(false)
     }
     loadPosts()
-  }, [])
+  }, [session?.user?.id])
 
   async function handleUpdate(e: React.FormEvent) {
     e.preventDefault()

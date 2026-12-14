@@ -2,6 +2,7 @@ import './globals.css'
 import type { Metadata, Viewport } from 'next'
 import { ReactNode } from 'react'
 import Navigation from '../components/Navigation'
+import Providers from '../components/Providers'
 
 export const metadata: Metadata = {
   title: {
@@ -66,8 +67,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="bg-[#0a192f] text-white">
-        <Navigation />
-        {children}
+        <Providers>
+          <Navigation />
+          {children}
+        </Providers>
       </body>
     </html>
   )

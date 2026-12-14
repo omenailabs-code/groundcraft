@@ -31,7 +31,7 @@ export default function BusinessDetailPage() {
     setUploading(true)
     
     const formData = new FormData()
-    const file = e.target.file.files?.[0]
+    const file = (e.currentTarget as HTMLFormElement).querySelector<HTMLInputElement>('input[type="file"]')?.files?.[0]
     formData.append("file", file!)
     formData.append("folder", "portfolio")
     formData.append("type", "image")

@@ -1,0 +1,1 @@
+curl: (43) HTTP upload cannot be resumed

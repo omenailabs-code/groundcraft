@@ -55,6 +55,7 @@ export async function POST(request: Request) {
 
   const business = await prisma.business.create({
     data: {
+      userId: session.user.id,
       ownerId: session.user.id,
       name,
       serviceAreas,
