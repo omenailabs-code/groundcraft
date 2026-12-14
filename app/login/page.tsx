@@ -1,15 +1,21 @@
 "use client"
 
-import { auth, signIn } from "@/lib/auth"
+import { getServerSession } from "next-auth"
+import { signIn } from "@/lib/auth"
+import { authOptions } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import { useState } from "react"
 
-export default async function LoginPage() {
-  const session = await auth()
-
+export async function getCurrentSession() {
+  const session = await getServerSession(authOptions)
   if (session) {
     redirect("/")
   }
+  return null
+}
+
+export default async function LoginPage() {
+  const session = await getCurrentSession()
 
   const [error, setError] = useState<string | null>(null)
 
@@ -18,11 +24,7 @@ export default async function LoginPage() {
     const password = formData.get("password") as string
 
     try {
-      await signIn("credentials", {
-        email,
-        password,
-        redirectTo: "/",
-      })
+      await signIn("credentials", { email, password })
     } catch (err) {
       setError("Invalid email or password")
     }
