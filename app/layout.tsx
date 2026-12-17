@@ -6,21 +6,19 @@ import Providers from '../components/Providers'
 
 export const metadata: Metadata = {
   title: {
-    default: 'GroundCraft | Home Services Platform',
+    default: 'GroundCraft — Social Platform',
     template: '%s | GroundCraft',
   },
-  description: 'A platform connecting homeowners with local tradespeople for home repairs, landscaping, and DIY projects.',
-  keywords: ['home repair', 'landscaping', 'DIY', 'home improvement', 'tradespeople', 'services'],
+  description: 'The ultimate platform for horticulture enthusiasts and craftspersons. Connect, share, and grow together.',
+  keywords: ['horticulture', 'gardening', 'craftsmanship', 'social platform', 'community', 'home improvement'],
   authors: [{ name: 'GroundCraft Team' }],
-  creator: 'GroundCraft',
-  publisher: 'GroundCraft',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://groundcraft.com',
+    url: 'https://groundcraft.omenailabs.workers.dev',
     siteName: 'GroundCraft',
-    title: 'GroundCraft | Home Services Platform',
-    description: 'Connect with local professionals for home repairs, landscaping, and DIY projects.',
+    title: 'GroundCraft — Social Platform',
+    description: 'The ultimate platform for horticulture enthusiasts and craftspersons',
     images: [
       {
         url: '/og-image.jpg',
@@ -32,23 +30,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'GroundCraft | Home Services Platform',
-    description: 'Connect with local professionals for home repairs, landscaping, and DIY projects.',
-    images: ['/og-image.jpg'],
+    title: 'GroundCraft — Social Platform',
+    description: 'The ultimate platform for horticulture enthusiasts and craftspersons',
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: false,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
   },
   alternates: {
-    canonical: 'https://groundcraft.com',
+    canonical: 'https://groundcraft.omenailabs.workers.dev',
   },
 }
 
@@ -66,7 +56,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-[#0a192f] text-white">
+      <body className="bg-white text-gray-900">
         <Providers>
           <Navigation />
           {children}
