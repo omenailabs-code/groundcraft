@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GroundCraft — Social Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #ffffff;
+      --color-surface: #f8f9fa;
+      --color-primary: #0a192f;
+      --color-accent: #f59e0b;
+      --color-accent-hover: #d97706;
+      --color-text: #1a1a1a;
+      --color-text-muted: #666666;
+      --color-border: #e0e0e0;
+      --color-card-bg: #ffffff;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --spacing-unit: 8px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.5;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--color-border);
+      z-index: 1000;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-logo span {
+      color: var(--color-accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      font-size: 0.938rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--color-text);
+    }
+
+    .nav-cta {
+      background: var(--color-primary);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.938rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .nav-cta:hover {
+      background: var(--color-accent);
+      transform: translateY(-1px);
+    }
+
+    /* Main Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr 320px;
+      gap: 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding-top: 80px;
+      padding-bottom: 40px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 80px;
+      height: calc(100vh - 100px);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 500;
+      font-size: 0.938rem;
+      text-decoration: none;
+      color: var(--color-text);
+      transition: background 0.2s;
+    }
+
+    .sidebar-item:hover {
+      background: var(--color-surface);
+    }
+
+    .sidebar-item.active {
+      background: var(--color-primary);
+      color: #ffffff;
+    }
+
+    .sidebar-item svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Feed */
+    .feed {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .create-post {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .create-post-input {
+      width: 100%;
+      border: none;
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      resize: none;
+      outline: none;
+      min-height: 80px;
+    }
+
+    .create-post-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .post-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .post-btn:hover {
+      background: var(--color-surface);
+    }
+
+    .post-btn.primary {
+      background: var(--color-primary);
+      color: #ffffff;
+    }
+
+    .post-btn.primary:hover {
+      background: var(--color-accent);
+    }
+
+    /* Feed Post */
+    .feed-post {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .feed-post-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .feed-post-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-accent), #0099cc);
+    }
+
+    .feed-post-info h4 {
+      font-size: 0.938rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .feed-post-info span {
+      font-size: 0.813rem;
+      color: var(--color-text-muted);
+    }
+
+    .feed-post-content {
+      font-size: 1rem;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .feed-post-image {
+      width: 100%;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      background: var(--color-surface);
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-muted);
+    }
+
+    .feed-post-actions {
+      display: flex;
+      justify-content: space-around;
+      padding-top: 12px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .feed-action {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .feed-action:hover {
+      background: var(--color-surface);
+      color: var(--color-text);
+    }
+
+    /* Right Sidebar */
+    .right-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .search-bar {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-size: 0.938rem;
+      color: var(--color-text);
+      outline: none;
+    }
+
+    .search-bar:focus {
+      border-color: var(--color-primary);
+    }
+
+    .trending-item {
+      padding: 12px 16px;
+    }
+
+    .trending-item h4 {
+      font-size: 0.813rem;
+      color: var(--color-text-muted);
+      margin-bottom: 8px;
+    }
+
+    .trending-item a {
+      display: block;
+      font-size: 0.938rem;
+      font-weight: 500;
+      color: var(--color-text);
+      text-decoration: none;
+      padding: 4px 0;
+    }
+
+    .trending-item a:hover {
+      color: var(--color-accent);
+    }
+
+    /* Story Banner */
+    .story-banner {
+      background: linear-gradient(135deg, var(--color-primary), #1a2a4a);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+      color: #ffffff;
+    }
+
+    .story-banner h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .story-banner p {
+      opacity: 0.9;
+    }
+
+    .story-banner-btn {
+      background: var(--color-accent);
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-top: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .story-banner-btn:hover {
+      background: var(--color-accent-hover);
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .layout {
+        grid-template-columns: 240px 1fr;
+      }
+      .right-sidebar {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-border);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-text-muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+      Ground<span>Craft</span>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="nav-link">Explore</a>
+      <a href="#" class="nav-link">Forums</a>
+      <a href="#" class="nav-link">Community</a>
+      <a href="#" class="nav-link">Premium</a>
+      <a href="#" class="nav-cta">Sign Up</a>
+    </div>
+  </nav>
+
+  <!-- Main Layout -->
+  <div class="layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <a href="#" class="sidebar-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9,22 9,12 15,12 15,22"/>
+        </svg>
+        Feed
+      </a>
+      <a href="#" class="sidebar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+        Notifications
+      </a>
+      <a href="#" class="sidebar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        Messages
+      </a>
+      <a href="#" class="sidebar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <circle cx="12" cy="12" r="4"/>
+        </svg>
+        Your Story
+      </a>
+    </aside>
+
+    <!-- Main Feed -->
+    <main class="feed">
+      <!-- Story Banner -->
+      <div class="story-banner">
+        <h1>Welcome to GroundCraft</h1>
+        <p>The ultimate platform for horticulture enthusiasts and craftspersons</p>
+        <button class="story-banner-btn">Get Started</button>
+      </div>
+
+      <!-- Create Post -->
+      <div class="create-post">
+        <textarea class="create-post-input" placeholder="What's happening in your horticulture world?"></textarea>
+        <div class="create-post-actions">
+          <div class="post-actions">
+            <button class="post-btn">📷 Photo</button>
+            <button class="post-btn">🎥 Video</button>
+            <button class="post-btn">📍 Location</button>
+          </div>
+          <button class="post-btn primary">Post</button>
+        </div>
+      </div>
+
+      <!-- Feed Posts -->
+      <div class="feed-post">
+        <div class="feed-post-header">
+          <div class="feed-post-avatar"></div>
+          <div class="feed-post-info">
+            <h4>Dan Brown</h4>
+            <span>2h ago</span>
+          </div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 1v4a2 2 0 0 0 2 2h16"/>
+            <path d="M21 10V19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V10"/>
+          </svg>
+        </div>
+        <div class="feed-post-content">
+          Just finished building our new greenhouse! 🌱 The attention to detail in every corner really pays off. Can't wait to see what we'll grow this season.
+        </div>
+        <div class="feed-post-image">
+          <div style="width:100%;height:300px;background:linear-gradient(135deg,var(--color-accent),#0099cc);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+            <span style="font-size:3rem">🌿</span>
+            <span>Greenhouse Photo</span>
+          </div>
+        </div>
+        <div class="feed-post-actions">
+          <div class="feed-action">💬 24</div>
+          <div class="feed-action">❤️ 156</div>
+          <div class="feed-action">↗️ 12</div>
+        </div>
+      </div>
+
+      <div class="feed-post">
+        <div class="feed-post-header">
+          <div class="feed-post-avatar" style="background: linear-gradient(135deg, #667eea, #764ba2);"></div>
+          <div class="feed-post-info">
+            <h4>Mel Anderson</h4>
+            <span>5h ago</span>
+          </div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 1v4a2 2 0 0 0 2 2h16"/>
+            <path d="M21 10V19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V10"/>
+          </svg>
+        </div>
+        <div class="feed-post-content">
+          Exploring sustainable building materials for our next project. Anyone know where to source quality recycled lumber?
+        </div>
+        <div class="feed-post-actions">
+          <div class="feed-action">💬 8</div>
+          <div class="feed-action">❤️ 42</div>
+          <div class="feed-action">↗️ 5</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="right-sidebar">
+      <input type="text" class="search-bar" placeholder="Search GroundCraft...">
+      
+      <div class="trending-item">
+        <h4>Trending</h4>
+        <a href="#">#GreenhouseBuilding</a>
+        <a href="#">#SustainableLiving</a>
+        <a href="#">#Horticulture</a>
+        <a href="#">#DIYProjects</a>
+      </div>
+
+      <div class="trending-item">
+        <h4>Popular</h4>
+        <a href="#">@GroundCraftDesign</a>
+        <a href="#">@MelBrown</a>
+        <a href="#">@BuildWithDan</a>
+      </div>
+
+      <div class="trending-item">
+        <h4>Recommended</h4>
+        <a href="#">Join Premium for exclusive features</a>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>
