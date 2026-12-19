@@ -1,4 +1,4 @@
-name: Deploy to Cloudflare
+name: Deploy to Cloudflare Pages
 on:
   push:
     branches: [ master ]
@@ -19,18 +19,14 @@ jobs:
       
       - run: npm ci
       
-      - uses: cloudflare/pages-action@4.3.1
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: groundcraft
-          directory: .next
+      - run: npm run build
       
-      - name: Deploy to Cloudflare Workers
-        uses: cloudflare/pages-action@4.3.1
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/pages-action@3.12.0
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           projectName: groundcraft
           directory: .next
-          workspaceId: ${{ secrets.CLOUDFLARE_WORKSPACE_ID }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
