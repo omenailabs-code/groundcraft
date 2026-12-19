@@ -2,7 +2,7 @@
 
 ## ✅ Deployment Status: Ready to Deploy
 
-Your repository is configured for **Cloudflare Workers** deployment!
+Your repository is configured for **Cloudflare Pages** deployment!
 
 ### 📦 What's Been Done
 
@@ -25,10 +25,10 @@ Go to your repository settings:
 |-------------|-------|--------------|
 | `DATABASE_URL` | Your Supabase connection string | From Supabase dashboard |
 | `NEXTAUTH_SECRET` | Random hex string (64+ chars) | Run: `node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"` |
-| `NEXTAUTH_URL` | `https://your-project.workers.dev` | Will be set after first deploy |
+| `NEXTAUTH_URL` | `https://your-project.pages.dev` | Will be set after first deploy |
 | `GOOGLE_CLIENT_ID` | From Google Cloud Console | See Google OAuth setup below |
 | `GOOGLE_CLIENT_SECRET` | From Google Cloud Console | See Google OAuth setup below |
-| `GOOGLE_REDIRECT_URI` | `https://your-project.workers.dev/auth/google` | Will be set after first deploy |
+| `GOOGLE_REDIRECT_URI` | `https://your-project.pages.dev/auth/google` | Will be set after first deploy |
 | `CLOUDFLARE_API_TOKEN` | Your Cloudflare API token | From Cloudflare dashboard |
 | `CLOUDFLARE_ACCOUNT_ID` | Your Cloudflare account ID | From Cloudflare dashboard |
 | `CLOUDFLARE_WORKSPACE_ID` | Your Cloudflare Pages workspace ID | From Cloudflare dashboard |
@@ -38,13 +38,13 @@ Go to your repository settings:
 1. Go to **Cloudflare Dashboard > API Tokens**
 2. Create an API Token with these scopes:
    - Edit accounts
-   - Edit Workers Edit pages Pages
+   - Edit pages
 3. Copy the token
 
-4. Go to **Cloudflare Dashboard > Account > Workers Dashboard > Account > Pages Pages**
+4. Go to **Cloudflare Dashboard > Account > Pages**
 5. Look at the URLs:
    - **Account ID**: URL in address bar or in pages list
-   - **Workers ID**: Click any project → Workers ID
+   - **Workspace ID**: Click any project → Workspace ID
 
 #### Step 3: Deploy
 
@@ -55,13 +55,13 @@ After adding all secrets, go to **Settings > Actions** and click **"Run workflow
 After the first deployment:
 - **Auto-deploy**: Every push to `master` branch automatically deploys
 - **Manual deploy**: Click "Run workflow" in Actions tab anytime
-- **Preview URLs**: Each deploy gets a new URL like `https://your-project-dev.workers.dev`
+- **Preview URLs**: Each deploy gets a new URL like `https://your-project-dev.pages.dev`
 
 ### ⚙️ Required GitHub Actions Secrets
 
 Once deployed, update these secrets:
-- `NEXTAUTH_URL` = `https://your-project.workers.dev`
-- `GOOGLE_REDIRECT_URI` = `https://your-project.workers.dev/auth/google`
+- `NEXTAUTH_URL` = `https://your-project.pages.dev`
+- `GOOGLE_REDIRECT_URI` = `https://your-project.pages.dev/auth/google`
 
 ### 📖 Full Documentation
 

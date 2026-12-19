@@ -1,4 +1,4 @@
-name: Deploy to Cloudflare Workers
+name: Deploy to Cloudflare
 on:
   push:
     branches: [ master ]
@@ -16,7 +16,6 @@ jobs:
         with:
           node-version: 20
           cache: 'npm'
-          cache-lookup-only: true
       
       - run: npm ci
       
@@ -25,12 +24,13 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           projectName: groundcraft
-          workingDirectory: .
-          npmCommand: run build
+          directory: .next
       
-      - name: Upload .next directory
-        uses: cloudflare/wrangler-action@7
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/pages-action@4.3.1
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy .next --project-name=groundcraft --dir=.next
+          projectName: groundcraft
+          directory: .next
+          workspaceId: ${{ secrets.CLOUDFLARE_WORKSPACE_ID }}
