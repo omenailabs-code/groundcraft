@@ -2,7 +2,7 @@
 
 ## ✅ Deployment Status: Ready to Deploy
 
-Your repository is configured for **Cloudflare Pages** deployment!
+Your repository is configured for **Cloudflare Workers** deployment via OpenNext!
 
 ### 📦 What's Been Done
 
