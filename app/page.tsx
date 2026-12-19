@@ -49,9 +49,7 @@ export default function Home() {
             <nav className="space-y-2">
               <a 
                 href="/feed"
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-colors ${
-                  router.pathnameValue === '/feed' ? 'bg-blue-900 text-white' : 'hover:bg-gray-100 text-gray-700'
-                }`}
+                className="flex items-center gap-3 px-4 py-3 rounded-xl font-medium hover:bg-gray-100 text-gray-700 transition-colors"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
